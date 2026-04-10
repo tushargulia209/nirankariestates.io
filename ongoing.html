@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ongoing Commercial Sites | Nirankari Estates</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=3.0">
+    <style>
+        body {
+            background-color: #0f172a;
+            color: white;
+            padding: 40px 0;
+        }
+
+        .gallery-header {
+            text-align: center;
+            margin-bottom: 60px;
+            padding: 0 24px;
+        }
+
+        .gallery-header h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 800;
+            margin-bottom: 20px;
+            letter-spacing: -0.03em;
+            background: linear-gradient(135deg, #fff 0%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-bottom: 40px;
+            backdrop-filter: blur(10px);
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(-5px);
+        }
+
+        .ongoing-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+            padding: 0 24px;
+        }
+
+        .gallery-item {
+            aspect-ratio: 4/3;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.05);
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.03) translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            border-color: rgba(37, 211, 102, 0.3);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(20%);
+            transition: all 0.6s ease;
+        }
+
+        .gallery-item:hover img {
+            filter: grayscale(0%);
+            transform: scale(1.1);
+        }
+
+        /* Fullscreen Modal Styling */
+        #img-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.95);
+            z-index: 10000;
+            backdrop-filter: blur(15px);
+            cursor: zoom-out;
+            padding: 40px;
+        }
+
+        #modal-img {
+            max-width: 90%;
+            max-height: 90%;
+            margin: auto;
+            display: block;
+            border-radius: 12px;
+            box-shadow: 0 0 50px rgba(0,0,0,0.5);
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        #img-modal.active {
+            display: flex;
+        }
+
+        #img-modal.active #modal-img {
+            transform: scale(1);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            background: white;
+            color: black;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            cursor: pointer;
+            border: none;
+        }
+
+        @media (max-width: 640px) {
+            .ongoing-gallery {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <a href="index.html" class="back-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+            Back to Home
+        </a>
+
+        <header class="gallery-header">
+            <h1>On Going Commercial Sites</h1>
+            <p style="color: #94a3b8; font-size: 1.1rem; max-width: 600px; margin: 0 auto;">
+                Explore our current development projects and witness the growth of world-class commercial infrastructure.
+            </p>
+        </header>
+
+        <div class="ongoing-gallery">
+            <div class="gallery-item" onclick="openModal('media/Gemini_Generated_Image_noo7tknoo7tknoo7.png')"><img src="media/Gemini_Generated_Image_noo7tknoo7tknoo7.png" alt="Ongoing Site 1" loading="lazy"></div>
+            <div class="gallery-item" onclick="openModal('media/Gemini_Generated_Image_ozns9zozns9zozns.png')"><img src="media/Gemini_Generated_Image_ozns9zozns9zozns.png" alt="Ongoing Site 2" loading="lazy"></div>
+            <div class="gallery-item" onclick="openModal('media/IMG-20260325-WA0002.jpg')"><img src="media/IMG-20260325-WA0002.jpg" alt="Ongoing Site 3" loading="lazy"></div>
+            <div class="gallery-item" onclick="openModal('media/IMG-20260325-WA0004.jpg')"><img src="media/IMG-20260325-WA0004.jpg" alt="Ongoing Site 4" loading="lazy"></div>
+            <div class="gallery-item" onclick="openModal('media/IMG-20260325-WA0005.jpg')"><img src="media/IMG-20260325-WA0005.jpg" alt="Ongoing Site 5" loading="lazy"></div>
+            <div class="gallery-item" onclick="openModal('media/IMG-20260325-WA0006.jpg')"><img src="media/IMG-20260325-WA0006.jpg" alt="Ongoing Site 6" loading="lazy"></div>
+            <div class="gallery-item" onclick="openModal('media/IMG-20260325-WA0007.jpg')"><img src="media/IMG-20260325-WA0007.jpg" alt="Ongoing Site 7" loading="lazy"></div>
+            <div class="gallery-item" onclick="openModal('media/IMG-20260325-WA0008.jpg')"><img src="media/IMG-20260325-WA0008.jpg" alt="Ongoing Site 8" loading="lazy"></div>
+            <div class="gallery-item" onclick="openModal('media/IMG-20260325-WA0013.jpg')"><img src="media/IMG-20260325-WA0013.jpg" alt="Ongoing Site 9" loading="lazy"></div>
+            <div class="gallery-item" onclick="openModal('media/IMG-20260325-WA0016.jpg')"><img src="media/IMG-20260325-WA0016.jpg" alt="Ongoing Site 10" loading="lazy"></div>
+            <div class="gallery-item" onclick="openModal('media/IMG-20260325-WA0017.jpg')"><img src="media/IMG-20260325-WA0017.jpg" alt="Ongoing Site 11" loading="lazy"></div>
+            <div class="gallery-item" onclick="openModal('media/IMG-20260325-WA0018.jpg')"><img src="media/IMG-20260325-WA0018.jpg" alt="Ongoing Site 12" loading="lazy"></div>
+            <div class="gallery-item" onclick="openModal('media/IMG-20260325-WA0020.jpg')"><img src="media/IMG-20260325-WA0020.jpg" alt="Ongoing Site 13" loading="lazy"></div>
+            <div class="gallery-item" onclick="openModal('media/IMG-20260325-WA0021.jpg')"><img src="media/IMG-20260325-WA0021.jpg" alt="Ongoing Site 14" loading="lazy"></div>
+            <div class="gallery-item" onclick="openModal('media/IMG-20260325-WA0026.jpg')"><img src="media/IMG-20260325-WA0026.jpg" alt="Ongoing Site 15" loading="lazy"></div>
+            <div class="gallery-item" onclick="openModal('media/IMG-20260325-WA0030.jpg')"><img src="media/IMG-20260325-WA0030.jpg" alt="Ongoing Site 16" loading="lazy"></div>
+            <div class="gallery-item" onclick="openModal('media/IMG-20260325-WA0032.jpg')"><img src="media/IMG-20260325-WA0032.jpg" alt="Ongoing Site 17" loading="lazy"></div>
+            <div class="gallery-item" onclick="openModal('media/IMG-20260325-WA0039.jpg')"><img src="media/IMG-20260325-WA0039.jpg" alt="Ongoing Site 18" loading="lazy"></div>
+            <div class="gallery-item" onclick="openModal('media/IMG-20260325-WA0040.jpg')"><img src="media/IMG-20260325-WA0040.jpg" alt="Ongoing Site 19" loading="lazy"></div>
+            <div class="gallery-item" onclick="openModal('media/IMG-20260325-WA0044.jpg')"><img src="media/IMG-20260325-WA0044.jpg" alt="Ongoing Site 20" loading="lazy"></div>
+            <div class="gallery-item" onclick="openModal('media/IMG-20260325-WA0046.jpg')"><img src="media/IMG-20260325-WA0046.jpg" alt="Ongoing Site 21" loading="lazy"></div>
+            <div class="gallery-item" onclick="openModal('media/IMG-20260325-WA0057.jpg')"><img src="media/IMG-20260325-WA0057.jpg" alt="Ongoing Site 22" loading="lazy"></div>
+            <div class="gallery-item" onclick="openModal('media/IMG-20260325-WA0062.jpg')"><img src="media/IMG-20260325-WA0062.jpg" alt="Ongoing Site 23" loading="lazy"></div>
+            <div class="gallery-item" onclick="openModal('media/IMG-20260325-WA0066.jpg')"><img src="media/IMG-20260325-WA0066.jpg" alt="Ongoing Site 24" loading="lazy"></div>
+            <div class="gallery-item" onclick="openModal('media/IMG-20260325-WA0070.jpg')"><img src="media/IMG-20260325-WA0070.jpg" alt="Ongoing Site 25" loading="lazy"></div>
+            <div class="gallery-item" onclick="openModal('media/IMG-20260325-WA0071.jpg')"><img src="media/IMG-20260325-WA0071.jpg" alt="Ongoing Site 26" loading="lazy"></div>
+            <div class="gallery-item" onclick="openModal('media/IMG-20260325-WA0073.jpg')"><img src="media/IMG-20260325-WA0073.jpg" alt="Ongoing Site 27" loading="lazy"></div>
+            <div class="gallery-item" onclick="openModal('media/IMG-20260325-WA0075.jpg')"><img src="media/IMG-20260325-WA0075.jpg" alt="Ongoing Site 28" loading="lazy"></div>
+            <div class="gallery-item" onclick="openModal('media/IMG-20260325-WA0077.jpg')"><img src="media/IMG-20260325-WA0077.jpg" alt="Ongoing Site 29" loading="lazy"></div>
+            <div class="gallery-item" onclick="openModal('media/IMG-20260325-WA0078.jpg')"><img src="media/IMG-20260325-WA0078.jpg" alt="Ongoing Site 30" loading="lazy"></div>
+        </div>
+    </div>
+
+    <div id="img-modal" onclick="closeModal()">
+        <button class="close-modal">&times;</button>
+        <img id="modal-img" src="" alt="Fullscreen View">
+    </div>
+
+    <script>
+        function openModal(src) {
+            const modal = document.getElementById('img-modal');
+            const modalImg = document.getElementById('modal-img');
+            modalImg.src = src;
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('img-modal');
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Prevent closing modal when clicking the image itself
+        document.getElementById('modal-img').onclick = (e) => e.stopPropagation();
+    </script>
+</body>
+
+</html>
